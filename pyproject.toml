@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lvl2_env_api"
+dynamic = ["version"]
+# version = "0.1.0"  # set dynamically scm versioning (based on tags)
+description = "Basic functions to load and analyze ways - envs, admin units, geocoding, elevation, cluster and network"
+readme = "README.md"
+requires-python = ">=3.10"
+# "shapely>=2.0.0", "numpy>=1.26.4", "pandas>=2.2.2", "geopandas>=1.0.1", "sqlite3>3.46.0", "numba>=0.51.2"
+# "basic_helpers @ git+https://github.com/you/basic_helpers.git@v0.1.0"
+dependencies = ["shapely>=2.0.0", "pandas>=2.2.2", "numpy>=1.26.4", "geopandas>=1.0.1", 
+                "basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.1", 
+                "geom_helpers @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.2",
+                "shape2code @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.0",]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]  # use locally with venv pip install -e .[dev]  OR   pip install -e .[dev,typecheck]
+typecheck = ["mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.mypy]
+ignore_missing_imports = true  # i.e. not strict
+warn_return_any = true
+warn_unused_configs = true
+# strict = true
+# additionally Pyright (Pylance) type checking can be enabled in .vscode/settings "python.analysis.typeCheckingMode": "basic"  
+# Pyright setting options: "off | basic | strict"
+
+[tool.setuptools_scm]
+# This enables the automatic versioning from Git tags
