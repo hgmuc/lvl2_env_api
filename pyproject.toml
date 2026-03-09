@@ -10,9 +10,9 @@ description = "Basic functions to load and analyze ways - envs, admin units, geo
 readme = "README.md"
 requires-python = ">=3.10"
 # "shapely>=2.0.0", "numpy>=1.26.4", "pandas>=2.2.2", "geopandas>=1.0.1", "sqlite3>3.46.0", "numba>=0.51.2"
-# "basic_helpers @ git+https://github.com/you/basic_helpers.git@v0.1.0"
+#"basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.1", 
 dependencies = ["shapely>=2.0.0", "pandas>=2.2.2", "numpy>=1.26.4", "geopandas>=1.0.1", 
-                "basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.1", 
+                "basic_helpers>=v0.2.2", "rd_test_utils>=0.1.0",
                 "geom_helpers @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.2",
                 "shape2code @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.0",]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
 
@@ -29,6 +29,30 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+markers = [
+    "unit: fast isolated unit tests",
+    "integration: integration tests using real data",
+    "slow: slow tests",
+    "localdata: tests requiring local non-repo data"
+]
+# import pytest
+# @pytest.mark.integration  or   @pytest.mark.unit
+# -- OR (two lines for adding to marks e.g. integration test with local data) --
+# @pytest.mark.integration
+# @pytest.mark.localdata
+#
+# And then run manually either:
+# - pytest -m "unit"
+# - pytest tests/unit
+# - pytest -m "not integration" (often preferred, because sometimes unit tests are not explicitly marked.)
+#
+# Local CI (pre-commit)
+# pre-commit-config.yaml has a new hook added, which will run "pytest" as 'pytest -m "not integration"'
+#
+# Remote CI config
+# Change step "Run test" from "pytest" to 'pytest -m "not localdata"' - will run unit and integration, but not with localdata
+
 
 [tool.ruff]
 line-length = 140
