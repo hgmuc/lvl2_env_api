@@ -20,7 +20,7 @@ dependencies = ["shapely>=2.0.0", "pandas>=2.2.2", "numpy>=1.26.4", "geopandas>=
 dev = [
     "pytest>=7.0",
     "pytest-cov",
-    "rd_test_utils @ git+https://github.com/hgmuc/rd_test_utils.git@v0.1.0",
+    "rd_test_utils @ git+https://github.com/hgmuc/rd_test_utils.git@v0.1.1",
     "ruff",
 ]  # use locally with venv pip install -e .[dev]  OR   pip install -e .[dev,typecheck]
 typecheck = ["mypy"]
