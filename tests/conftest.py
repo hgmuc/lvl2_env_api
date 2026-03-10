@@ -16,6 +16,7 @@ sys.path.insert(0, str(src_path))
 pytest_plugins = [
     "rd_test_utils.fixtures.config",
     "rd_test_utils.fixtures.lvl1",
+    "rd_test_utils.fixtures.lvl2",
 ]
 
 #"rd_test_utils.fixtures.lvl2",
