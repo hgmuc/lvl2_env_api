@@ -8,3 +8,12 @@ repos:
     rev: v1.8.0
     hooks:
       - id: mypy
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pytest -m "not integration"
+        language: system
+        pass_filenames: false
+        types: [python]
