@@ -29,6 +29,20 @@ htmlcov/
 # IDE
 .vscode/
 
+# TMP
+tmp/
+
 # OS
 .DS_Store
 Thumbs.db
+
+# Untracked
+FLOW_CLUSTER.md
+src/lvl2_env_api/admin_eval_controller.py
+src/lvl2_env_api/cluster_analysis.py
+src/lvl2_env_api/cluster_api.py
+src/lvl2_env_api/cluster_eval.py
+src/lvl2_env_api/cluster_main.py
+src/lvl2_env_api/env_api.py
+src/lvl2_env_api/env_api_helper.py
+src/lvl2_env_api/types_env_api.py
