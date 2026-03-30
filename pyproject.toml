@@ -10,17 +10,18 @@ description = "Basic functions to load and analyze ways - envs, admin units, geo
 readme = "README.md"
 requires-python = ">=3.10"
 # "shapely>=2.0.0", "numpy>=1.26.4", "pandas>=2.2.2", "geopandas>=1.0.1", "sqlite3>3.46.0", "numba>=0.51.2"
-#"basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.1", 
+# "basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.2", 
+# "geom_helpers @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.2",
 dependencies = ["shapely>=2.0.0", "pandas>=2.2.2", "numpy>=1.26.4", "geopandas>=1.0.1", 
-                "basic_helpers @ git+https://github.com/hgmuc/basic_helpers.git@v0.2.2", 
-                "geom_helpers @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.2",
-                "shape2code @ git+https://github.com/hgmuc/geom_helpers.git@v0.1.0",]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
+                "basic_helpers>=0.4.0", 
+                "geom_helpers>=0.2.0",
+                "shape2code @ git+https://github.com/hgmuc/shape2code.git@v0.1.1",]  # only Numpy, Pandas and custom packages; not Python standard libraries like gzip, zipfile, ...
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
     "pytest-cov",
-    "rd_test_utils @ git+https://github.com/hgmuc/rd_test_utils.git@v0.1.1",
+    "rd_test_utils @ git+https://github.com/hgmuc/rd_test_utils.git@v0.2.0",
     "ruff",
 ]  # use locally with venv pip install -e .[dev]  OR   pip install -e .[dev,typecheck]
 typecheck = ["mypy"]

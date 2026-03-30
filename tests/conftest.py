@@ -1,9 +1,3 @@
-"""pytest configuration and fixtures for the project.
-
-This file ensures the src directory is in the Python path,
-allowing imports of the sudoku2 package to work correctly.
-"""
-
 import sys
 from pathlib import Path
 
@@ -18,5 +12,3 @@ pytest_plugins = [
     "rd_test_utils.fixtures.lvl1",
     "rd_test_utils.fixtures.lvl2",
 ]
-
-#"rd_test_utils.fixtures.lvl2",
