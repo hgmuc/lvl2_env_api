@@ -9,8 +9,8 @@ from typing import TypeAlias, NamedTuple, cast
 from basic_helpers.file_helper import do_unpickle, do_ungzip_pkl
 #from basic_helpers.config import data_base_path
 from basic_helpers.types_osm import CellKey, RevTagsetCombiDict, RevTagsetDict, TagsetId, TagVal
-from basic_helpers.types_osm import TagsetDict, RevHikeTagsetVals, HikeTagsetId, TagsetCombiId, RevTagsetCombiVals
-from basic_helpers.types_osm import TourismTagset, Quality
+from basic_helpers.types_osm import TagsetDict, HikeTagsetId, TagsetCombiId, RevTagsetCombiVals
+from basic_helpers.types_osm import TourismTagset, Quality, HikeSurface, ValidSmoothness, WghtFct
 
 # ALTERNATIVE zum NamedTuple unten
 # EvalPathConfig = tuple[int, int, int, int, int, int, str, 
@@ -32,6 +32,9 @@ class EvalPathConfig(NamedTuple):
 
 
 GeocodeBaseDataGdf: TypeAlias = gp.GeoDataFrame
+RevHikeTagsetVals: TypeAlias = tuple[
+    Quality, Quality, WghtFct, WghtFct, WghtFct, WghtFct, WghtFct, WghtFct, TagVal, HikeSurface, ValidSmoothness, TagVal,
+    TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal, TagVal]
 
 RevHikeTagsetDict = dict[HikeTagsetId, RevHikeTagsetVals]
 
