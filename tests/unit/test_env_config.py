@@ -20,7 +20,8 @@ class TestRevTagsetData0:
         print("TAGSET_DICT 2", len(TAGSET_DICT))
 
 class TestGetQMapDicts:
-    def test_get_qmap_dicts(self, rev_tc_combi_dict_prod):
+    @pytest.mark.localdata
+    def test_get_qmap_dicts_local(self, rev_tc_combi_dict_prod):
         s = default_timer()
         ways_base_path = "C:/01_AnacondaProjects/osmium/lvl1" # "tests/data"
         #REV_TC_DICT = load_rev_tc_dict(ways_base_path)
@@ -38,11 +39,36 @@ class TestGetQMapDicts:
         #print("htc_q_map0", len(htc_q_map0), list(htc_q_map0))
         #print("htc_q_map1", len(htc_q_map1), list(htc_q_map1))
 
+    def test_get_qmap_dicts(self, rev_tc_combi_dict):
+        s = default_timer()
+        ways_base_path = "tests/data"
+        #REV_TC_DICT = load_rev_tc_dict(ways_base_path)
+        REV_TC_DICT = rev_tc_combi_dict
+        REV_HIKE_TAGSET_DICT = load_rev_hike_tagset_dict(ways_base_path)
+        qmap, htc_q_map0, htc_q_map1 = get_qmap_dicts(REV_TC_DICT, REV_HIKE_TAGSET_DICT)
+        print(f"{default_timer() - s:.2f} sec")
+        assert isinstance(qmap, dict), "ERROR: qmap not a dict"
+        assert len(qmap) == 28, f"ERROR: qmap length != 28 - {len(qmap)}"
+        assert isinstance(htc_q_map0, dict), "ERROR: htc_q_map0 not a dict"
+        assert len(htc_q_map0) == 36, f"ERROR: htc_q_map0 length != 36 - {len(htc_q_map0)}"
+        assert isinstance(htc_q_map1, dict), "ERROR: htc_q_map1 not a dict"
+        assert len(htc_q_map1) == 40, f"ERROR: htc_q_map1 length != 40 - {len(htc_q_map1)}"
+
+
+
 class TestRevTagCombiData:
-    def test_load_rev_tc_dict(self, rev_tc_combi_dict_prod):
+    @pytest.mark.localdata
+    def test_load_rev_tc_dict_local(self, rev_tc_combi_dict_prod):
         #ways_base_path = "C:/01_AnacondaProjects/osmium/lvl1"
         #REV_TC_DICT = load_rev_tc_dict(ways_base_path)
         REV_TC_DICT = rev_tc_combi_dict_prod
+        assert isinstance(REV_TC_DICT, dict), "ERROR load_rev_tc_dict #1"
+        assert len(REV_TC_DICT) > 0, "ERROR load_rev_tc_dict #2"
+
+    def test_load_rev_tc_dict(self, rev_tc_combi_dict):
+        #ways_base_path = "C:/01_AnacondaProjects/osmium/lvl1"
+        #REV_TC_DICT = load_rev_tc_dict(ways_base_path)
+        REV_TC_DICT = rev_tc_combi_dict
         assert isinstance(REV_TC_DICT, dict), "ERROR load_rev_tc_dict #1"
         assert len(REV_TC_DICT) > 0, "ERROR load_rev_tc_dict #2"
 
@@ -89,8 +115,15 @@ class TestRevTagsetData:
 
 
 class TestRevHikeTagsetData:
-    def test_load_rev_hike_tagset_dict(self):
+    @pytest.mark.localdata
+    def test_load_rev_hike_tagset_dict_local(self):
         ways_base_path = "C:/01_AnacondaProjects/osmium/lvl1"
+        REV_HIKE_TAGSET_DICT = load_rev_hike_tagset_dict(ways_base_path)
+        assert isinstance(REV_HIKE_TAGSET_DICT, dict), "ERROR load_rev_hike_tagset_dict #1"
+        assert len(REV_HIKE_TAGSET_DICT) > 0, "ERROR load_rev_hike_tagset_dict #2"
+
+    def test_load_rev_hike_tagset_dict(self):
+        ways_base_path = "tests/data" # "C:/01_AnacondaProjects/osmium/lvl1"
         REV_HIKE_TAGSET_DICT = load_rev_hike_tagset_dict(ways_base_path)
         assert isinstance(REV_HIKE_TAGSET_DICT, dict), "ERROR load_rev_hike_tagset_dict #1"
         assert len(REV_HIKE_TAGSET_DICT) > 0, "ERROR load_rev_hike_tagset_dict #2"
@@ -100,6 +133,7 @@ class TestRevHikeTagsetData:
         assert len(columns) == 25, f"ERROR get_rev_hike_tagset_columns: {len(columns)} vs 25"
 
     @pytest.mark.slow
+    @pytest.mark.localdata
     def test_get_rev_hike_tagset_data(self):
         s = default_timer()
         ways_base_path = "C:/01_AnacondaProjects/osmium/lvl1"
